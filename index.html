@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3eadb">
+<title>Mia Pinto — Creative Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+:root {
+  --paper: #f3eadb;
+  --ink: #1e3042;
+  --muted: #66727d;
+  --blue: #b8d5e8;
+  --accent: #527fa5;
+  --light-blue: #d5e3ed;
+  --line: #d6cbbb;
+  --white: #fffaf1;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+a { color: inherit; }
+
+.wrap {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 34px;
+}
+
+.nav {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: -.04em;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.brand span { color: var(--accent); }
+
+.navlinks { display: flex; gap: 28px; }
+
+.navlinks a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.navlinks a:hover { color: var(--accent); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 5vw;
+  align-items: center;
+  padding: 72px 0 88px;
+  min-height: 590px;
+}
+
+.eyebrow, .label, .tag {
+  font-family: "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 10px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(64px, 9vw, 116px);
+  line-height: .89;
+  letter-spacing: -.065em;
+  font-weight: 600;
+  margin: 24px 0 28px;
+}
+
+h1 em {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.intro {
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 490px;
+  color: #555f68;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.button {
+  padding: 13px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.button.primary {
+  background: var(--ink);
+  color: white;
+}
+
+.portrait {
+  position: relative;
+  max-width: 410px;
+  justify-self: end;
+  width: 100%;
+  padding: 16px;
+  background: var(--blue);
+  transform: rotate(2deg);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: .96;
+  object-fit: cover;
+  object-position: center;
+  border: 7px solid var(--white);
+  filter: saturate(.88);
+}
+
+.sticker {
+  position: absolute;
+  right: -21px;
+  bottom: 26px;
+  background: var(--accent);
+  color: white;
+  padding: 16px 15px;
+  border-radius: 50%;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 16px;
+  transform: rotate(-10deg);
+  text-align: center;
+  line-height: 1.05;
+}
+
+.section {
+  padding: 76px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 34px;
+}
+
+.section h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5vw, 60px);
+  letter-spacing: -.045em;
+  font-weight: 600;
+  margin: 10px 0 0;
+}
+
+.label { color: var(--muted); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+}
+
+.about-copy {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  line-height: 1.42;
+  margin: 0;
+}
+
+.about-copy em {
+  color: var(--accent);
+}
+
+.detail-list { border-top: 1px solid var(--line); }
+
+.detail {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.detail .label { font-size: 9px; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.tile {
+  min-height: 195px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 3px;
+}
+
+.tile:nth-child(1) { background: var(--blue); }
+.tile:nth-child(2) { background: var(--light-blue); }
+.tile:nth-child(3) { background: #d5e3ed; }
+.tile:nth-child(4) { background: #e8dcc7; }
+
+.tile .num {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+.tile h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.tile p {
+  font-size: 12px;
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+.quote {
+  margin-top: 18px;
+  padding: 30px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.35;
+}
+
+.quote small {
+  display: block;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-top: 18px;
+}
+
+.favorites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 12px;
+  text-decoration: none;
+  background: var(--white);
+}
+
+.pill:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 38px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.foot strong { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 22px; }
+  .nav { height: 66px; }
+  .navlinks { gap: 13px; font-size: 11px; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 48px 0 56px;
+    gap: 38px;
+  }
+  .portrait {
+    justify-self: center;
+    max-width: 340px;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 56px 0; }
+  .detail { grid-template-columns: 110px 1fr; }
+}
+
+@media (max-width: 430px) {
+  .navlinks { gap: 9px; }
+  .navlinks a { font-size: 10px; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .tile { min-height: 170px; padding: 16px; }
+  .foot {
+    gap: 10px;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="Mia Pinto home">MP<span>✳</span></a>
+  <nav class="navlinks">
+    <a href="#about">About</a>
+    <a href="#interests">Interests</a>
+    <a href="#favorites">Favorites</a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> Creative mind · Big plans</div>
+      <h1>Hi, I'm<br><em>Mia.</em></h1>
+      <p class="intro">An artist at heart, a future marketing boss, and someone who believes the best days include good food, good music, and her favorite people.</p>
+      <div class="actions">
+        <a class="button primary" href="#about">Get to know me ↘</a>
+        <a class="button" href="#interests">What I love</a>
+      </div>
+    </div>
+
+    <div class="portrait">
+      <img src="assets/mia-pinto.jpg" alt="Mia Pinto smiling in a green striped shirt">
+      <div class="sticker">made of<br>ideas ✳</div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-head">
+      <div>
+        <div class="label">01 / A little introduction</div>
+        <h2>More than a moodboard.</h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <p class="about-copy">I'm <em>Mia Pinto</em>—creative, organized, and always thinking about what's next. I love making things, learning new ideas, and spending time with the people who make me smile.</p>
+
+      <div class="detail-list">
+        <div class="detail"><span class="label">My people</span><span>Family, especially Mom and my brother</span></div>
+        <div class="detail"><span class="label">Big ambition</span><span>Chief Marketing Officer; college, an internship, and maybe a PhD</span></div>
+        <div class="detail"><span class="label">Dream trip</span><span>Italy 🇮🇹</span></div>
+        <div class="detail"><span class="label">Dream car</span><span>Range Rover</span></div>
+        <div class="detail"><span class="label">My energy</span><span>Bossy · Organized · Intellectual</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="interests">
+    <div class="section-head">
+      <div>
+        <div class="label">02 / Things I get into</div>
+        <h2>Always making something.</h2>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <article class="tile">
+        <span class="num">01 — COLOR</span>
+        <div><h3>Painting</h3><p>Mixing colors and turning ideas into something you can see.</p></div>
+      </article>
+      <article class="tile">
+        <span class="num">02 — BEAUTY</span>
+        <div><h3>Makeup &amp; lashes</h3><p>Trying looks, doing makeup, and working on lash skills.</p></div>
+      </article>
+      <article class="tile">
+        <span class="num">03 — PLAY</span>
+        <div><h3>Roblox time</h3><p>Playing, exploring, and hanging out with friends online.</p></div>
+      </article>
+      <article class="tile">
+        <span class="num">04 — VIBES</span>
+        <div><h3>Good company</h3><p>Talking, laughing, and sharing food with my people.</p></div>
+      </article>
+    </div>
+
+    <div class="quote">“I’d teach the class color theory. There’s a whole world hiding in the way colors work together.”<small>— Mia, on what she’d teach</small></div>
+  </section>
+
+  <section class="section" id="favorites">
+    <div class="section-head">
+      <div>
+        <div class="label">03 / My current favorites</div>
+        <h2>Little things I love.</h2>
+      </div>
+    </div>
+
+    <div class="favorites">
+      <a class="pill" href="https://www.roblox.com/" target="_blank" rel="noreferrer">Roblox ↗</a>
+      <a class="pill" href="https://www.pinterest.com/" target="_blank" rel="noreferrer">Pinterest ↗</a>
+      <a class="pill" href="https://akinator.com/" target="_blank" rel="noreferrer">Akinator ↗</a>
+      <span class="pill">Cupcake 2048</span>
+      <span class="pill">Coca-Cola chicken</span>
+      <span class="pill">Music</span>
+      <span class="pill">Good food</span>
+      <span class="pill">Sleeping in</span>
+      <span class="pill">Avocado with sugar</span>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span><strong>Mia Pinto</strong> · Personal portfolio</span>
+  <span>Made with creativity ✳</span>
+</footer>
+
+</body>
+</html>
